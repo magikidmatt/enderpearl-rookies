@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pixel Block Architects: Ender Pearl 🟣</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7C3AED;--purple-light:#A78BFA;--purple-dark:#5B21B6;--green:#22C55E;--green-light:#4ADE80;--orange:#F59E0B;--orange-light:#FCD34D;--cyan:#06B6D4;--dark:#1E1B2E;--cream:#FFF8F0;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+h1,h2,h3,.heading{font-family:'Fredoka',sans-serif}
+.progress-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(135deg,var(--purple-dark),var(--purple));color:white;padding:8px 16px;display:flex;align-items:center;gap:12px;height:52px;box-shadow:0 4px 20px rgba(91,33,182,0.3)}
+.progress-fill{height:8px;background:var(--green-light);border-radius:99px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+.step-section{scroll-margin-top:60px;padding:24px 16px 32px}
+.step-badge{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;background:var(--purple);color:white;transition:all 0.4s;flex-shrink:0}
+.step-badge.done{background:var(--green);transform:scale(1.1)}
+.step-badge.done::after{content:'✓';font-size:24px}
+.step-badge .num{transition:opacity 0.3s}.step-badge.done .num{opacity:0;position:absolute}
+.connector-line{width:4px;height:32px;background:linear-gradient(to bottom,var(--purple-light),var(--purple));margin:0 auto;border-radius:2px}
+.connector-line.done{background:linear-gradient(to bottom,var(--green-light),var(--green))}
+.complete-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:99px;border:none;font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;cursor:pointer;transition:all 0.3s;min-height:52px;color:white;background:linear-gradient(135deg,var(--purple),var(--purple-dark));box-shadow:0 6px 0 var(--purple-dark),0 8px 20px rgba(91,33,182,0.25);position:relative;top:0}
+.complete-btn:active{top:4px;box-shadow:0 2px 0 var(--purple-dark),0 4px 10px rgba(91,33,182,0.2)}
+.complete-btn.completed{background:linear-gradient(135deg,var(--green),#16A34A);box-shadow:0 6px 0 #15803D,0 8px 20px rgba(34,197,94,0.25);pointer-events:none}
+.complete-btn:disabled{opacity:0.5;pointer-events:none}
+.card{background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(30,27,46,0.08);border:2px solid rgba(124,58,237,0.1)}
+.fact-card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(30,27,46,0.06);border:2px solid rgba(124,58,237,0.08);transition:transform 0.3s}
+.fact-card:active{transform:scale(0.97)}
+.check-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:white;border-radius:14px;border:2px solid rgba(124,58,237,0.1);font-size:18px;cursor:pointer;min-height:52px;transition:all 0.3s;-webkit-user-select:none;user-select:none}
+.check-item.checked{border-color:var(--green);background:#F0FDF4}
+.check-item .box{width:28px;height:28px;border-radius:8px;border:3px solid var(--purple-light);display:flex;align-items:center;justify-content:center;transition:all 0.3s;flex-shrink:0}
+.check-item.checked .box{background:var(--green);border-color:var(--green);color:white}
+.pulsing{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.float-anim{animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wiggle{animation:wiggle 0.6s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.bounce{animation:bounce 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes bounce{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.watermark{position:fixed;opacity:0.04;pointer-events:none;z-index:0}
+.hero-bg{background:linear-gradient(135deg,#1E1B2E 0%,#2D1B69 40%,#4C1D95 70%,#7C3AED 100%);position:relative;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='30' height='30' fill='rgba(255,255,255,0.03)'/%3E%3Crect x='30' y='30' width='30' height='30' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");opacity:0.5}
+.game-area{position:relative;touch-action:none;border-radius:20px;overflow:hidden;background:#1a1625;border:3px solid var(--purple)}
+.discussion-box{background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:2px dashed var(--orange);border-radius:16px;padding:16px 18px;font-size:16px}
+.discussion-box .label{font-family:'Fredoka',sans-serif;color:var(--orange);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.activity-card{background:white;border-radius:16px;padding:16px;border:3px solid rgba(124,58,237,0.15);cursor:pointer;transition:all 0.3s;min-height:52px}
+.activity-card:active{transform:scale(0.97)}
+.activity-card.done{border-color:var(--green);background:#F0FDF4}
+.concept-card{border-radius:16px;padding:16px;border-left:6px solid}
+.badge-card{background:linear-gradient(135deg,#1E1B2E,#4C1D95);border-radius:24px;padding:32px 24px;color:white;text-align:center;position:relative;overflow:hidden}
+.badge-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(124,58,237,0.3),transparent 60%)}
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:200}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:confetti-fall 3s ease-out forwards}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0) scale(1);opacity:1}100%{transform:translateY(100vh) rotate(720deg) scale(0.3);opacity:0}}
+.glow-text{text-shadow:0 0 20px rgba(124,58,237,0.5),0 0 40px rgba(124,58,237,0.2)}
+.flick-zone{position:absolute;border-radius:50%;cursor:grab;background:radial-gradient(circle,rgba(124,58,237,0.8),rgba(74,20,140,0.9));box-shadow:0 0 20px rgba(124,58,237,0.6),0 0 40px rgba(124,58,237,0.3);touch-action:none;z-index:10}
+.flick-zone::after{content:'👆';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.flick-zone.flicked{animation:pearl-fly 1s ease-in forwards}
+@keyframes pearl-fly{0%{opacity:1;transform:scale(1)}30%{transform:scale(1.5);opacity:0.8}100%{transform:scale(0.1) translateY(-200px);opacity:0}}
+.target-zone{position:absolute;border-radius:12px;border:3px dashed rgba(251,191,36,0.5);background:rgba(251,191,36,0.08);display:flex;align-items:center;justify-content:center}
+.target-zone.hit{background:rgba(34,197,94,0.2);border-color:var(--green);border-style:solid}
+.path-node{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--purple);border:3px solid var(--purple-light);display:flex;align-items:center;justify-content:center;color:white;font-size:20px;cursor:grab;touch-action:none;z-index:10;box-shadow:0 4px 12px rgba(124,58,237,0.4)}
+.path-node.connected{background:var(--green);border-color:var(--green-light);box-shadow:0 4px 12px rgba(34,197,94,0.4)}
+svg path.connection{stroke:var(--purple-light);stroke-width:4;fill:none;stroke-dasharray:8;stroke-linecap:round}
+svg path.connection.connected{stroke:var(--green);stroke-dasharray:none}
+.game-instruction{font-family:'Fredoka',sans-serif;color:var(--purple);font-weight:600;text-align:center;padding:12px;font-size:16px;background:rgba(124,58,237,0.08);border-radius:12px;margin-bottom:12px}
+.sound-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;border:2px solid var(--purple-light);background:rgba(124,58,237,0.08);font-family:'Fredoka',sans-serif;font-size:16px;font-weight:600;color:var(--purple);cursor:pointer;min-height:48px;transition:all 0.3s}
+.sound-btn:active{transform:scale(0.95);background:rgba(124,58,237,0.15)}
+canvas#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+
+<!-- ===== FIXED PROGRESS BAR ===== -->
+<div class="progress-bar" id="progressBar">
+  <img src="magikidlogo.png" alt="Magikid" style="height:32px;border-radius:6px;background:white;padding:2px">
+  <div style="flex:1">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <span style="font-family:Fredoka;font-size:14px;opacity:0.9">🟣 Micro-Mission Progress</span>
+      <span id="progressText" style="font-family:Fredoka;font-size:14px;font-weight:700">0 / 6 Steps</span>
+    </div>
+    <div style="background:rgba(255,255,255,0.2);border-radius:99px;height:8px;overflow:hidden">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOATING WATERMARKS ===== -->
+<img src="magikidlogo.png" class="watermark" style="width:120px;top:20%;right:-10px;transform:rotate(15deg)">
+<img src="magikidlogo.png" class="watermark" style="width:80px;bottom:15%;left:-5px;transform:rotate(-10deg)">
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-bg" style="padding:68px 20px 40px;text-align:center;color:white;position:relative;z-index:1">
+  <div style="animation:floaty 3s ease-in-out infinite">
+    <svg width="80" height="80" viewBox="0 0 80 80" style="margin:0 auto 12px;display:block">
+      <circle cx="40" cy="40" r="28" fill="#7C3AED" opacity="0.3"/>
+      <circle cx="40" cy="40" r="20" fill="#A78BFA" opacity="0.5"/>
+      <circle cx="40" cy="40" r="13" fill="#C4B5FD"/>
+      <circle cx="34" cy="34" r="3" fill="white" opacity="0.6"/>
+    </svg>
+  </div>
+  <img src="magikidlogo.png" alt="Magikid" style="height:48px;border-radius:10px;background:rgba(255,255,255,0.15);padding:4px;display:inline-block">
+  <h1 class="heading glow-text" style="font-size:36px;margin:16px 0 8px;line-height:1.2">Pixel Block Architects</h1>
+  <h2 class="heading" style="font-size:28px;color:var(--purple-light);margin-bottom:8px">🔮 Ender Pearl 🔮</h2>
+  <p style="font-size:18px;opacity:0.85;max-width:500px;margin:0 auto 20px;line-height:1.5">Hello, Rookie! Today you will explore the magical Ender Pearl — a tiny purple orb that can teleport you anywhere!</p>
+  <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+    <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600">🟣 Teleportation</span>
+    <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600">🧱 Block Building</span>
+    <span style="background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600">⏱️ 30 Minutes</span>
+  </div>
+</section>
+
+<!-- ===== STEP 1 — THE MYSTERY ===== -->
+<div class="connector-line" id="conn1" style="background:linear-gradient(to bottom,var(--purple-light),var(--purple-dark))"></div>
+<section class="step-section" id="step1">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge1"><span class="num">1</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">🚨 The Mystery</h2>
+  </div>
+  <div class="card pulsing" style="border-color:var(--orange);background:linear-gradient(135deg,#FEF3C7,#FFF7ED)">
+    <div style="text-align:center;padding:12px 0">
+      <p style="font-size:48px;margin-bottom:8px">🔮❓</p>
+      <h3 class="heading" style="font-size:22px;color:var(--orange);margin-bottom:12px">The Lost Portal!</h3>
+      <p style="font-size:18px;line-height:1.6;max-width:480px;margin:0 auto">Oh no! A little Enderman dropped his <strong style="color:var(--purple)">purple Ender Pearls</strong> all over the block world! He needs them to open a magic portal and get home. Can you help him find the pearls and connect the blocks?</p>
+    </div>
+  </div>
+
+  <!-- Physical Activity -->
+  <div style="margin-top:20px;background:white;border-radius:16px;padding:20px;border:2px solid rgba(124,58,237,0.15);text-align:center">
+    <p style="font-size:16px;color:var(--purple);font-weight:700;margin-bottom:12px">🏃 Let's Get Moving!</p>
+    <p style="font-size:20px;margin-bottom:8px">Pretend you are holding an Ender Pearl!</p>
+    <p style="font-size:18px;color:var(--dark);opacity:0.8">Crouch down low... then <strong style="color:var(--purple)">JUMP!</strong> and throw your pearl forward! 🟣💨</p>
+    <p style="font-size:16px;margin-top:8px;opacity:0.7">Do it 3 times — 1... 2... 3!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="complete-btn" id="btn1" onclick="completeStep(1)">I Did It! 🎉</button>
+  </div>
+</section>
+
+<!-- ===== STEP 2 — MEET THE SUBJECT ===== -->
+<div class="connector-line" id="conn2"></div>
+<section class="step-section" id="step2">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge2"><span class="num">2</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">👁️ Meet the Ender Pearl</h2>
+  </div>
+
+  <div class="card" style="text-align:center;padding:24px">
+    <!-- Animated Ender Pearl SVG Character -->
+    <div id="enderPearlChar" onclick="animateCharacter()" style="cursor:pointer;display:inline-block;margin-bottom:12px">
+      <svg width="140" height="180" viewBox="0 0 140 180">
+        <!-- Body -->
+        <ellipse cx="70" cy="120" rx="35" ry="45" fill="#2D1B69"/>
+        <!-- Head (pearl) -->
+        <circle cx="70" cy="65" r="38" fill="#7C3AED"/>
+        <circle cx="70" cy="65" r="32" fill="#A78BFA"/>
+        <circle cx="70" cy="65" r="26" fill="#C4B5FD"/>
+        <circle cx="58" cy="55" r="6" fill="white" opacity="0.5"/>
+        <circle cx="55" cy="53" r="2.5" fill="white" opacity="0.8"/>
+        <!-- Eyes -->
+        <ellipse cx="58" cy="70" rx="5" ry="6" fill="white"/>
+        <ellipse cx="82" cy="70" rx="5" ry="6" fill="white"/>
+        <circle cx="59" cy="71" r="3" fill="#1E1B2E"/>
+        <circle cx="83" cy="71" r="3" fill="#1E1B2E"/>
+        <circle cx="60" cy="69.5" r="1" fill="white"/>
+        <circle cx="84" cy="69.5" r="1" fill="white"/>
+        <!-- Smile -->
+        <path d="M60 82 Q70 90 80 82" stroke="#1E1B2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Tiny arms -->
+        <line x1="38" y1="115" x2="25" y2="100" stroke="#2D1B69" stroke-width="6" stroke-linecap="round"/>
+        <line x1="102" y1="115" x2="115" y2="100" stroke="#2D1B69" stroke-width="6" stroke-linecap="round"/>
+        <!-- Tiny feet -->
+        <ellipse cx="55" cy="163" rx="12" ry="6" fill="#2D1B69"/>
+        <ellipse cx="85" cy="163" rx="12" ry="6" fill="#2D1B69"/>
+        <!-- Sparkles -->
+        <text x="110" y="45" font-size="16" id="sparkle1">✨</text>
+        <text x="20" y="90" font-size="14" id="sparkle2">✨</text>
+      </svg>
+    </div>
+    <p style="font-size:14px;color:var(--purple);font-weight:600;margin-bottom:4px">👆 Tap the Ender Pearl character!</p>
+    <p style="font-size:16px;color:var(--dark);opacity:0.7;margin-bottom:16px">This is <strong>Pearly</strong> — your guide today!</p>
+
+    <!-- Interactive Teleport Demo (replaces YouTube video) -->
+    <div style="margin-bottom:16px;border-radius:16px;overflow:hidden;border:2px solid rgba(124,58,237,0.15)">
+      <div style="position:relative;background:#1a1625;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+        <canvas id="teleportDemo" style="width:100%;height:100%;display:block"></canvas>
+        <p style="position:absolute;bottom:8px;left:12px;font-family:Fredoka;font-size:12px;color:white;text-shadow:0 1px 4px rgba(0,0,0,0.5);pointer-events:none" id="teleportLabel">👆 Tap anywhere to teleport Pearly!</p>
+      </div>
+    </div>
+
+    <!-- Fun Fact Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:left;margin-top:8px">
+      <div class="fact-card">
+        <p style="font-size:28px;margin-bottom:4px">🟣</p>
+        <h4 class="heading" style="font-size:15px;color:var(--purple)">Purple Magic</h4>
+        <p style="font-size:14px;line-height:1.4;margin-top:4px">Ender Pearls are rare purple orbs found in a special dimension called The End!</p>
+      </div>
+      <div class="fact-card">
+        <p style="font-size:28px;margin-bottom:4px">⚡</p>
+        <h4 class="heading" style="font-size:15px;color:var(--purple)">Teleport!</h4>
+        <p style="font-size:14px;line-height:1.4;margin-top:4px">Throw an Ender Pearl and — POOF — you teleport to where it lands!</p>
+      </div>
+      <div class="fact-card">
+        <p style="font-size:28px;margin-bottom:4px">👾</p>
+        <h4 class="heading" style="font-size:15px;color:var(--purple)">Enderman</h4>
+        <p style="font-size:14px;line-height:1.4;margin-top:4px">Tall, dark creatures called Endermen carry Ender Pearls. They can teleport too!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discussion -->
+  <div class="discussion-box" style="margin-top:16px">
+    <p class="label">💬 Tell a Classmate</p>
+    <p style="margin-top:6px">If you could teleport to <strong>any place</strong> in the whole world, where would you go? Tell your friend!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="complete-btn" id="btn2" onclick="completeStep(2)">I Met Pearly! 👀</button>
+  </div>
+</section>
+
+<!-- ===== STEP 3 — GEAR UP ===== -->
+<div class="connector-line" id="conn3"></div>
+<section class="step-section" id="step3">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge3"><span class="num">3</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">🎒 Gear Up!</h2>
+  </div>
+  <div class="card">
+    <p class="heading" style="font-size:18px;text-align:center;margin-bottom:16px;color:var(--purple)">Check your inventory before the mission!</p>
+    <div style="display:flex;flex-direction:column;gap:10px" id="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="box"></div>
+        <span>👟 Explorer Shoes</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="box"></div>
+        <span>🧠 Curious Brain</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="box"></div>
+        <span>🔮 Ender Pearls (3)</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="box"></div>
+        <span>🧱 Block Placing Kit</span>
+      </div>
+    </div>
+    <p id="checkStatus" style="text-align:center;margin-top:16px;font-family:Fredoka;font-size:16px;color:var(--purple)">0 / 4 Ready!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="complete-btn" id="btn3" onclick="completeStep(3)" disabled>I'm Ready! 🎒</button>
+  </div>
+</section>
+
+<!-- ===== STEP 4 — EXECUTION (GAMES) ===== -->
+<div class="connector-line" id="conn4"></div>
+<section class="step-section" id="step4">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge4"><span class="num">4</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">🎮 Mission Games</h2>
+  </div>
+  <p style="font-size:16px;text-align:center;margin-bottom:20px;color:var(--dark);opacity:0.8">Complete both mini-games to help Pearly find the portal!</p>
+
+  <!-- Game Progress -->
+  <div style="text-align:center;margin-bottom:16px">
+    <span class="heading" style="font-size:16px;color:var(--purple)" id="gameProgress">0 / 2 Games Complete</span>
+  </div>
+
+  <!-- GAME 1: The Slinger — Flick the Ender Pearl -->
+  <div class="card" style="padding:16px;margin-bottom:20px">
+    <h3 class="heading" style="font-size:18px;color:var(--purple);text-align:center;margin-bottom:8px">🔮 Pearl Flinger</h3>
+    <p style="font-size:14px;text-align:center;margin-bottom:12px;opacity:0.8">Pull the pearl back and release to fling it into the portal!</p>
+    <div class="game-instruction" id="slingerMsg">👆 Touch the pearl, pull back, and let go!</div>
+    <div class="game-area" id="slingerGame" style="width:100%;height:280px;position:relative">
+      <canvas id="slingerCanvas" style="width:100%;height:100%;display:block"></canvas>
+    </div>
+  </div>
+
+  <!-- GAME 2: The Assembler — Build the Lost Portal -->
+  <div class="card" style="padding:16px;margin-bottom:16px">
+    <h3 class="heading" style="font-size:18px;color:var(--purple);text-align:center;margin-bottom:8px">🌀 Build the Lost Portal!</h3>
+    <p style="font-size:14px;text-align:center;margin-bottom:12px;opacity:0.8">Drag each piece onto its shadow to assemble the portal and help Pearly go home!</p>
+    <div class="game-instruction" id="pathMsg">👆 Drag the pieces to their matching shadows!</div>
+    <div class="game-area" id="pathGame" style="width:100%;height:340px;position:relative">
+      <canvas id="pathCanvas" style="width:100%;height:100%;display:block"></canvas>
+    </div>
+  </div>
+
+  <!-- Discussion -->
+  <div class="discussion-box" style="margin-bottom:20px">
+    <p class="label">💬 Tell a Classmate</p>
+    <p style="margin-top:6px">Which game was more fun — <strong>flinging the pearl</strong> or <strong>building the portal</strong>? Tell your friend why!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <button class="complete-btn" id="btn4" onclick="completeStep(4)" disabled>Mission Complete! 🎮</button>
+  </div>
+</section>
+
+<!-- ===== STEP 5 — ACTIVITY GAMES ===== -->
+<div class="connector-line" id="conn5"></div>
+<section class="step-section" id="step5">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge5"><span class="num">5</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">🏃 Activity Games</h2>
+  </div>
+  <p style="text-align:center;margin-bottom:8px"><span id="actProgress" class="heading" style="font-size:16px;color:var(--purple)">0 / 3 Activities Done</span></p>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="activity-card" id="act1" onclick="completeActivity(1)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:36px">🏃</span>
+        <div>
+          <h4 class="heading" style="font-size:17px;color:var(--purple-dark)">Ender Pearl Dash!</h4>
+          <p style="font-size:14px;opacity:0.7;margin-top:2px">Run as fast as you can! Pretend you just threw an Ender Pearl and need to teleport to the other side. Race across the room 3 times!</p>
+        </div>
+        <span class="act-check" style="font-size:24px;margin-left:auto;opacity:0">✅</span>
+      </div>
+    </div>
+
+    <div class="activity-card" id="act2" onclick="completeActivity(2)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:36px">🧱</span>
+        <div>
+          <h4 class="heading" style="font-size:17px;color:var(--purple-dark)">Block Balance!</h4>
+          <p style="font-size:14px;opacity:0.7;margin-top:2px">Stack 5 pillows or blocks as tall as you can! Can you build a tower without it falling? The Enderman needs a tall tower to reach the portal!</p>
+        </div>
+        <span class="act-check" style="font-size:24px;margin-left:auto;opacity:0">✅</span>
+      </div>
+    </div>
+
+    <div class="activity-card" id="act3" onclick="completeActivity(3)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:36px">👾</span>
+        <div>
+          <h4 class="heading" style="font-size:17px;color:var(--purple-dark)">Enderman Freeze Dance!</h4>
+          <p style="font-size:14px;opacity:0.7;margin-top:2px">Dance like an Enderman! Move and teleport around the room. When your friend says "FREEZE!" you must stop moving — just like an Enderman!</p>
+        </div>
+        <span class="act-check" style="font-size:24px;margin-left:auto;opacity:0">✅</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discussion -->
+  <div class="discussion-box" style="margin-top:16px">
+    <p class="label">💬 Tell a Classmate</p>
+    <p style="margin-top:6px">Show your friend your <strong>best Enderman pose</strong>! Who can stand the stillest?</p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="complete-btn" id="btn5" onclick="completeStep(5)" disabled>All Activities Done! 🏃</button>
+  </div>
+</section>
+
+<!-- ===== STEP 6 — THE BIG IDEA ===== -->
+<div class="connector-line" id="conn6"></div>
+<section class="step-section" id="step6">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <div class="step-badge" id="badge6"><span class="num">6</span></div>
+    <h2 class="heading" style="font-size:24px;color:var(--purple-dark)">🧠 The Big Idea</h2>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <!-- Concept 1 -->
+    <div class="concept-card" style="background:#F5F3FF;border-color:var(--purple)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:28px">⚡</span>
+        <h4 class="heading" style="font-size:17px;color:var(--purple-dark)">Teleportation = Speed</h4>
+      </div>
+      <p style="font-size:16px;line-height:1.5">Teleporting means <strong>moving from one place to another instantly</strong>. The Ender Pearl takes you there in a blink — no walking, no running, just <strong>POOF!</strong></p>
+    </div>
+
+    <!-- Concept 2 -->
+    <div class="concept-card" style="background:#FFF7ED;border-color:var(--orange)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:28px">🔗</span>
+        <h4 class="heading" style="font-size:17px;color:var(--orange)">Connections Build Paths</h4>
+      </div>
+      <p style="font-size:16px;line-height:1.5">When you <strong>connect blocks together</strong>, you build a path. Every connection makes the path longer — just like linking hands with friends!</p>
+    </div>
+
+    <!-- Concept 3 -->
+    <div class="concept-card" style="background:#F0FDF4;border-color:var(--green)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:28px">🎯</span>
+        <h4 class="heading" style="font-size:17px;color:#16A34A">Aim + Release = Success</h4>
+      </div>
+      <p style="font-size:16px;line-height:1.5">When you fling the pearl, you need to <strong>aim carefully</strong> and let go at the right time. That's called <strong>trajectory</strong> — the path something follows when it moves!</p>
+    </div>
+  </div>
+
+  <!-- Algorithm Flowchart -->
+  <div class="card" style="margin-top:20px;padding:20px;text-align:center">
+    <h4 class="heading" style="font-size:16px;color:var(--purple);margin-bottom:12px">📊 How to Teleport — Step by Step!</h4>
+    <svg width="100%" viewBox="0 0 300 200" style="max-width:300px;margin:0 auto;display:block">
+      <!-- Step 1 -->
+      <rect x="75" y="5" width="150" height="40" rx="12" fill="#7C3AED"/>
+      <text x="150" y="31" text-anchor="middle" fill="white" font-family="Fredoka" font-size="14">1. Find a Pearl 🔮</text>
+      <!-- Arrow -->
+      <line x1="150" y1="45" x2="150" y2="65" stroke="#A78BFA" stroke-width="3"/>
+      <polygon points="143,62 150,72 157,62" fill="#A78BFA"/>
+      <!-- Step 2 -->
+      <rect x="75" y="72" width="150" height="40" rx="12" fill="#5B21B6"/>
+      <text x="150" y="98" text-anchor="middle" fill="white" font-family="Fredoka" font-size="14">2. Pull Back & Aim 👆</text>
+      <!-- Arrow -->
+      <line x1="150" y1="112" x2="150" y2="132" stroke="#A78BFA" stroke-width="3"/>
+      <polygon points="143,129 150,139 157,129" fill="#A78BFA"/>
+      <!-- Step 3 -->
+      <rect x="75" y="139" width="150" height="40" rx="12" fill="#4C1D95"/>
+      <text x="150" y="165" text-anchor="middle" fill="white" font-family="Fredoka" font-size="14">3. Release! POOF! ⚡</text>
+    </svg>
+  </div>
+
+  <!-- Discussion -->
+  <div class="discussion-box" style="margin-top:16px">
+    <p class="label">💬 Tell a Classmate</p>
+    <p style="margin-top:6px">Remember the <strong>Lost Portal</strong> from Step 1? Now that you know about teleportation and paths — how would YOU help Pearly build the portal? Tell your friend your plan!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="complete-btn" id="btn6" onclick="completeStep(6)">I Understand! 🧠</button>
+  </div>
+</section>
+
+<!-- ===== REWARD SECTION ===== -->
+<div class="connector-line" id="connReward" style="background:linear-gradient(to bottom,var(--green-light),var(--green))"></div>
+<section class="step-section" id="rewardSection" style="text-align:center;padding-bottom:40px">
+  <div style="font-size:48px;margin-bottom:8px">🎉🌟🎉</div>
+  <h1 class="heading glow-text" style="font-size:32px;color:var(--purple-dark);margin-bottom:4px">Level Up!</h1>
+  <p style="font-size:18px;opacity:0.7;margin-bottom:24px">You completed the Ender Pearl mission!</p>
+
+  <!-- Badge Card -->
+  <div class="badge-card" style="max-width:380px;margin:0 auto 24px">
+    <img src="magikidlogo.png" alt="Magikid" style="height:40px;border-radius:8px;background:rgba(255,255,255,0.15);padding:3px;display:inline-block;margin-bottom:16px">
+    <div class="float-anim" style="margin-bottom:12px">
+      <svg width="100" height="100" viewBox="0 0 100 100" style="margin:0 auto;display:block;filter:drop-shadow(0 0 15px rgba(167,139,250,0.6))">
+        <circle cx="50" cy="50" r="42" fill="#7C3AED" opacity="0.3"/>
+        <circle cx="50" cy="50" r="32" fill="#A78BFA"/>
+        <circle cx="50" cy="50" r="22" fill="#C4B5FD"/>
+        <circle cx="50" cy="50" r="14" fill="white" opacity="0.3"/>
+        <circle cx="42" cy="42" r="5" fill="white" opacity="0.5"/>
+        <!-- Star badge -->
+        <polygon points="50,15 56,35 77,35 60,47 66,67 50,55 34,67 40,47 23,35 44,35" fill="white" opacity="0.2"/>
+      </svg>
+    </div>
+    <h3 class="heading" style="font-size:22px;position:relative;z-index:1">🔮 Ender Pearl Explorer</h3>
+    <p style="font-size:14px;opacity:0.7;margin-top:4px;position:relative;z-index:1">Official Magikid Pixel Block Architects Rookie!</p>
+  </div>
+
+  <!-- Sound Button -->
+  <div style="margin-bottom:24px">
+    <button class="sound-btn" onclick="playSound('teleport')">🔊 Hear Teleport Sound! 🔮</button>
+  </div>
+
+  <!-- What You Learned -->
+  <div class="card" style="text-align:left;max-width:380px;margin:0 auto 24px">
+    <h4 class="heading" style="font-size:17px;color:var(--purple);margin-bottom:10px;text-align:center">⭐ What You Learned</h4>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+      <li style="display:flex;align-items:start;gap:8px;font-size:15px"><span>🟣</span> Ender Pearls can teleport you anywhere instantly!</li>
+      <li style="display:flex;align-items:start;gap:8px;font-size:15px"><span>🔗</span> Connecting blocks builds paths to reach goals</li>
+      <li style="display:flex;align-items:start;gap:8px;font-size:15px"><span>🎯</span> Aiming and releasing at the right time is called trajectory</li>
+      <li style="display:flex;align-items:start;gap:8px;font-size:15px"><span>⚡</span> Every big mission starts with small steps!</li>
+    </ul>
+  </div>
+
+  <!-- Exit Button -->
+  <button class="complete-btn" onclick="showConfetti();playSound('celebrate')" style="background:linear-gradient(135deg,var(--green),#16A34A);box-shadow:0 6px 0 #15803D,0 8px 20px rgba(34,197,94,0.25)">Celebrate! 🎊</button>
+
+  <!-- Footer -->
+  <footer style="margin-top:40px;padding-top:20px;border-top:2px solid rgba(124,58,237,0.1)">
+    <img src="magikidlogo.png" alt="Magikid" style="height:32px;border-radius:6px;display:inline-block">
+    <p style="font-size:12px;margin-top:8px;opacity:0.5">Magikid AI Robotics Lab / Empowering Young Minds Through Robotics</p>
+  </footer>
+</section>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== STATE =====
+const completedSteps = new Set();
+const completedGames = new Set();
+let activitiesDone = 0;
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const total = 6;
+  const done = completedSteps.size;
+  document.getElementById('progressText').textContent = done + ' / ' + total + ' Steps';
+  document.getElementById('progressFill').style.width = (done / total * 100) + '%';
+}
+
+function completeStep(n) {
+  if (completedSteps.has(n)) return;
+  completedSteps.add(n);
+  const badge = document.getElementById('badge' + n);
+  badge.classList.add('done');
+  const btn = document.getElementById('btn' + n);
+  btn.classList.add('completed');
+  btn.textContent = 'Done! ✅';
+  // Update connector
+  if (n < 6) {
+    const conn = document.getElementById('conn' + (n + 1));
+    if (conn) conn.classList.add('done');
+  }
+  if (n === 6) {
+    const connR = document.getElementById('connReward');
+    if (connR) connR.classList.add('done');
+  }
+  updateProgress();
+  playSound('complete');
+  if (n === 6) setTimeout(showConfetti, 400);
+}
+
+// ===== SCROLL TRACKING =====
+const stepSections = ['step1','step2','step3','step4','step5','step6'];
+function onScroll() {
+  const st = window.scrollY + 100;
+  let current = 0;
+  stepSections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= st) current = i;
+  });
+}
+window.addEventListener('scroll', onScroll, {passive: true});
+
+// ===== CHARACTER ANIMATION =====
+function animateCharacter() {
+  const el = document.getElementById('enderPearlChar');
+  el.classList.remove('wiggle', 'bounce');
+  void el.offsetWidth;
+  el.classList.add('bounce');
+  setTimeout(() => el.classList.add('wiggle'), 300);
+  setTimeout(() => { el.classList.remove('wiggle', 'bounce'); }, 1000);
+  playSound('bounce');
+}
+
+// ===== CHECKLIST =====
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  const checked = document.querySelectorAll('#checklist .checked').length;
+  document.getElementById('checkStatus').textContent = checked + ' / 4 Ready!';
+  const btn3 = document.getElementById('btn3');
+  btn3.disabled = checked < 4;
+  if (checked >= 4) {
+    btn3.style.opacity = '1';
+    document.getElementById('checkStatus').style.color = '#22C55E';
+  }
+}
+
+// ===== ACTIVITY CARDS =====
+function completeActivity(n) {
+  const card = document.getElementById('act' + n);
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelector('.act-check').style.opacity = '1';
+  activitiesDone++;
+  document.getElementById('actProgress').textContent = activitiesDone + ' / 3 Activities Done';
+  playSound('complete');
+  if (activitiesDone >= 3) {
+    const btn5 = document.getElementById('btn5');
+    btn5.disabled = false;
+    btn5.style.opacity = '1';
+  }
+}
+
+// ===== WEB AUDIO =====
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playSound(type) {
+  try { audioCtx.resume(); } catch(e) {}
+  const now = audioCtx.currentTime;
+  if (type === 'complete') {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine'; o.frequency.setValueAtTime(523, now);
+    o.frequency.setValueAtTime(659, now + 0.1);
+    o.frequency.setValueAtTime(784, now + 0.2);
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+    o.start(now); o.stop(now + 0.4);
+  } else if (type === 'bounce') {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine'; o.frequency.setValueAtTime(400, now);
+    o.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+    g.gain.setValueAtTime(0.15, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+    o.start(now); o.stop(now + 0.2);
+  } else if (type === 'teleport') {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(200, now);
+    o.frequency.exponentialRampToValueAtTime(2000, now + 0.3);
+    o.frequency.exponentialRampToValueAtTime(100, now + 0.6);
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+    o.start(now); o.stop(now + 0.6);
+  } else if (type === 'celebrate') {
+    [523, 659, 784, 1047].forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.15);
+      g.gain.setValueAtTime(0.15, now + i * 0.15);
+      g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.3);
+      o.start(now + i * 0.15); o.stop(now + i * 0.15 + 0.3);
+    });
+  } else if (type === 'hit') {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'triangle'; o.frequency.setValueAtTime(300, now);
+    o.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+    o.start(now); o.stop(now + 0.15);
+  }
+}
+
+// ===== CONFETTI =====
+function showConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#7C3AED','#A78BFA','#C4B5FD','#F59E0B','#22C55E','#06B6D4','#FCD34D','#FF6B6B'];
+  const particles = [];
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 3 + 2,
+      vx: (Math.random() - 0.5) * 4,
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 10,
+      opacity: 1
+    });
+  }
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    particles.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.rotV;
+      if (frame > 60) p.opacity -= 0.015;
+      if (p.opacity <= 0) return;
+      alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (alive && frame < 200) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ===== TELEPORT DEMO =====
+(function() {
+  const canvas = document.getElementById('teleportDemo');
+  const ctx = canvas.getContext('2d');
+  const parent = canvas.parentElement;
+  let dpr = window.devicePixelRatio || 1;
+  let W, H;
+  let pearlyX, pearlyY, pearlyR;
+  let targetX, targetY;
+  let animState = 'idle'; // idle, throwing, teleporting, arriving
+  let animTime = 0;
+  let stars = [];
+  let trail = [];
+  let teleportCount = 0;
+  let speechBubble = 'Tap to teleport me! ✨';
+
+  function resize() {
+    const rect = parent.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pearlyR = Math.min(W, H) * 0.08;
+    if (animState === 'idle') { pearlyX = W * 0.3; pearlyY = H * 0.65; }
+    stars = [];
+    for (let i = 0; i < 20; i++) {
+      stars.push({x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.2+0.3, a: Math.random()*6.28});
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function drawPearly(x, y, r, alpha) {
+    ctx.globalAlpha = alpha || 1;
+    // Glow
+    const grad = ctx.createRadialGradient(x, y, r*0.3, x, y, r*2.5);
+    grad.addColorStop(0, 'rgba(124,58,237,0.4)');
+    grad.addColorStop(1, 'rgba(124,58,237,0)');
+    ctx.beginPath(); ctx.arc(x, y, r*2.5, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
+    // Body
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fillStyle = '#7C3AED'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r*0.7, 0, Math.PI*2); ctx.fillStyle = '#A78BFA'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r*0.45, 0, Math.PI*2); ctx.fillStyle = '#C4B5FD'; ctx.fill();
+    // Highlight
+    ctx.beginPath(); ctx.arc(x - r*0.2, y - r*0.25, r*0.18, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fill();
+    // Eyes
+    const eyeOff = r * 0.22;
+    const eyeR = r * 0.12;
+    ctx.fillStyle = 'white';
+    ctx.beginPath(); ctx.arc(x - eyeOff, y - r*0.05, eyeR, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + eyeOff, y - r*0.05, eyeR, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#1E1B2E';
+    ctx.beginPath(); ctx.arc(x - eyeOff, y - r*0.03, eyeR*0.6, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + eyeOff, y - r*0.03, eyeR*0.6, 0, Math.PI*2); ctx.fill();
+    // Smile
+    ctx.beginPath(); ctx.arc(x, y + r*0.15, r*0.2, 0.1, Math.PI-0.1);
+    ctx.strokeStyle = '#1E1B2E'; ctx.lineWidth = Math.max(1, r*0.06); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawScene() {
+    ctx.clearRect(0, 0, W, H);
+    // BG
+    ctx.fillStyle = '#1a1625';
+    ctx.fillRect(0, 0, W, H);
+    // Ground
+    ctx.fillStyle = '#2D1B69';
+    ctx.fillRect(0, H*0.82, W, H*0.18);
+    for (let bx = 0; bx < W; bx += 20) {
+      ctx.strokeStyle = 'rgba(124,58,237,0.2)';
+      ctx.strokeRect(bx, H*0.82, 20, H*0.18);
+    }
+    // Stars
+    stars.forEach(s => {
+      s.a += 0.015;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.2 + Math.sin(s.a)*0.2) + ')';
+      ctx.fill();
+    });
+    // Trail
+    trail.forEach((t, i) => {
+      t.life -= 0.03;
+      if (t.life > 0) {
+        ctx.globalAlpha = t.life * 0.6;
+        ctx.beginPath(); ctx.arc(t.x, t.y, pearlyR * 0.4 * t.life, 0, Math.PI*2);
+        ctx.fillStyle = '#A78BFA'; ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+    trail = trail.filter(t => t.life > 0);
+
+    // Target indicator
+    if (animState === 'idle' || animState === 'arriving') {
+      ctx.beginPath(); ctx.arc(targetX, targetY, pearlyR*0.8, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(251,191,36,0.4)'; ctx.lineWidth = 2;
+      ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(251,191,36,0.5)';
+      ctx.font = '600 ' + Math.max(10, pearlyR*0.6) + 'px Fredoka';
+      ctx.textAlign = 'center';
+      ctx.fillText('⭐', targetX, targetY + pearlyR*0.25);
+    }
+
+    // Pearly states
+    if (animState === 'throwing') {
+      animTime += 0.03;
+      const t = Math.min(animTime, 1);
+      // Pearl flies toward target
+      const startX = W * 0.3, startY = H * 0.65;
+      const cx = (startX + targetX)/2, cy = Math.min(startY, targetY) - H*0.2;
+      const px = (1-t)*(1-t)*startX + 2*(1-t)*t*cx + t*t*targetX;
+      const py = (1-t)*(1-t)*startY + 2*(1-t)*t*cy + t*t*targetY;
+      // Trail
+      if (Math.random() > 0.3) trail.push({x:px, y:py, life:1});
+      drawPearly(px, py, pearlyR * (1 - t*0.3), 1 - t*0.5);
+      if (t >= 1) { animState = 'teleporting'; animTime = 0; }
+    } else if (animState === 'teleporting') {
+      animTime += 0.05;
+      // Flash at target
+      const flashR = pearlyR * 3 * animTime;
+      ctx.globalAlpha = 1 - animTime;
+      const grd = ctx.createRadialGradient(targetX, targetY, 0, targetX, targetY, flashR);
+      grd.addColorStop(0, '#C4B5FD'); grd.addColorStop(1, 'rgba(124,58,237,0)');
+      ctx.beginPath(); ctx.arc(targetX, targetY, flashR, 0, Math.PI*2);
+      ctx.fillStyle = grd; ctx.fill();
+      ctx.globalAlpha = 1;
+      // POOF text
+      ctx.fillStyle = 'white'; ctx.font = '700 ' + (18 + animTime*10) + 'px Fredoka';
+      ctx.textAlign = 'center'; ctx.fillText('POOF! ⚡', targetX, targetY - pearlyR*2 - animTime*20);
+      if (animTime >= 1) {
+        animState = 'arriving'; animTime = 0;
+        pearlyX = targetX; pearlyY = targetY;
+        teleportCount++;
+        const msgs = ['Wow! I teleported! 🎉', 'Again! Again! 🟣', 'So fast! ⚡', 'POOF! Magic! ✨', 'Teleport! 💫'];
+        speechBubble = msgs[teleportCount % msgs.length];
+        document.getElementById('teleportLabel').textContent = speechBubble;
+        playSound('teleport');
+      }
+    } else if (animState === 'arriving') {
+      animTime += 0.04;
+      const scale = 1 + Math.sin(animTime * Math.PI) * 0.3;
+      drawPearly(pearlyX, pearlyY, pearlyR * scale, Math.min(animTime * 2, 1));
+      if (animTime >= 1) animState = 'idle';
+    } else {
+      // Idle — gentle float
+      const float = Math.sin(Date.now() * 0.003) * 3;
+      drawPearly(pearlyX, pearlyY + float, pearlyR, 1);
+      // Speech bubble
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      const bx = pearlyX, by = pearlyY - pearlyR*2.5;
+      ctx.beginPath();
+      ctx.roundRect(bx - 60, by - 14, 120, 28, 14);
+      ctx.fill();
+      // Arrow
+      ctx.beginPath();
+      ctx.moveTo(bx - 6, by + 14); ctx.lineTo(bx, by + 22); ctx.lineTo(bx + 6, by + 14);
+      ctx.fill();
+      ctx.fillStyle = '#7C3AED';
+      ctx.font = '600 11px Fredoka'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(speechBubble, bx, by);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    requestAnimationFrame(drawScene);
+  }
+
+  function onTap(e) {
+    if (animState !== 'idle') return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    targetX = t.clientX - rect.left;
+    targetY = t.clientY - rect.top;
+    // Keep target in playable area
+    targetX = Math.max(pearlyR, Math.min(W - pearlyR, targetX));
+    targetY = Math.max(pearlyR, Math.min(H * 0.78, targetY));
+    animState = 'throwing';
+    animTime = 0;
+    playSound('bounce');
+  }
+
+  canvas.addEventListener('click', onTap);
+  canvas.addEventListener('touchstart', onTap, {passive: false});
+  // Set initial target
+  targetX = W * 0.7; targetY = H * 0.45;
+  drawScene();
+})();
+
+// ===== GAME 1: SLINGER =====
+(function() {
+  const canvas = document.getElementById('slingerCanvas');
+  const ctx = canvas.getContext('2d');
+  const container = document.getElementById('slingerGame');
+  let dpr = window.devicePixelRatio || 1;
+  let W, H;
+  let pearlX, pearlY, pearlR;
+  let targetX, targetY, targetR;
+  let dragging = false;
+  let dragStartX, dragStartY;
+  let currentDragX, currentDragY;
+  let pearlVX = 0, pearlVY = 0;
+  let flying = false;
+  let gameWon = false;
+  let stars = [];
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pearlR = Math.min(W, H) * 0.06;
+    pearlX = W * 0.2; pearlY = H * 0.7;
+    targetR = Math.min(W, H) * 0.09;
+    targetX = W * 0.8; targetY = H * 0.25;
+    stars = [];
+    for (let i = 0; i < 30; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + 0.5, a: Math.random() });
+    }
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); if (!flying && !gameWon) drawScene(); });
+
+  function drawScene() {
+    // Background
+    ctx.fillStyle = '#1a1625';
+    ctx.fillRect(0, 0, W, H);
+    // Stars
+    stars.forEach(s => {
+      s.a += 0.02;
+      const alpha = 0.3 + Math.sin(s.a) * 0.3;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
+      ctx.fill();
+    });
+    // Ground
+    ctx.fillStyle = '#2D1B69';
+    ctx.fillRect(0, H * 0.85, W, H * 0.15);
+    // Block pattern on ground
+    for (let bx = 0; bx < W; bx += 30) {
+      ctx.strokeStyle = 'rgba(124,58,237,0.3)';
+      ctx.strokeRect(bx, H * 0.85, 30, H * 0.15);
+    }
+    // Target (portal)
+    ctx.beginPath();
+    ctx.arc(targetX, targetY, targetR, 0, Math.PI * 2);
+    ctx.fillStyle = gameWon ? 'rgba(34,197,94,0.3)' : 'rgba(251,191,36,0.15)';
+    ctx.fill();
+    ctx.strokeStyle = gameWon ? '#22C55E' : '#F59E0B';
+    ctx.lineWidth = 3;
+    ctx.setLineDash(gameWon ? [] : [8, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Portal label
+    ctx.fillStyle = gameWon ? '#22C55E' : '#F59E0B';
+    ctx.font = '600 14px Fredoka';
+    ctx.textAlign = 'center';
+    ctx.fillText(gameWon ? 'PORTAL OPEN! ⚡' : 'PORTAL 🌀', targetX, targetY + targetR + 20);
+    // Slingshot lines if dragging
+    if (dragging) {
+      ctx.beginPath();
+      ctx.moveTo(pearlX, pearlY);
+      ctx.lineTo(currentDragX, currentDragY);
+      ctx.strokeStyle = 'rgba(167,139,250,0.6)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // Direction arrow
+      const dx = pearlX - currentDragX;
+      const dy = pearlY - currentDragY;
+      const len = Math.sqrt(dx*dx + dy*dy);
+      if (len > 10) {
+        const ax = pearlX + (dx / len) * 30;
+        const ay = pearlY + (dy / len) * 30;
+        ctx.beginPath();
+        ctx.moveTo(pearlX, pearlY);
+        ctx.lineTo(ax, ay);
+        ctx.strokeStyle = 'rgba(124,58,237,0.8)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+    // Pearl
+    if (!gameWon || flying) {
+      const px = flying ? pearlX : (dragging ? currentDragX : pearlX);
+      const py = flying ? pearlY : (dragging ? currentDragY : pearlY);
+      const pr = pearlR;
+      // Glow
+      const grad = ctx.createRadialGradient(px, py, pr * 0.3, px, py, pr * 2);
+      grad.addColorStop(0, 'rgba(124,58,237,0.4)');
+      grad.addColorStop(1, 'rgba(124,58,237,0)');
+      ctx.beginPath();
+      ctx.arc(px, py, pr * 2, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      // Pearl body
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fillStyle = '#7C3AED';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, pr * 0.7, 0, Math.PI * 2);
+      ctx.fillStyle = '#A78BFA';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px - pr * 0.2, py - pr * 0.2, pr * 0.25, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fill();
+    }
+    if (gameWon) {
+      ctx.fillStyle = '#22C55E';
+      ctx.font = '700 24px Fredoka';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ You opened the portal! ✨', W / 2, H * 0.5);
+    }
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+
+  function onStart(e) {
+    if (gameWon || flying) return;
+    const p = getPos(e);
+    const dx = p.x - pearlX, dy = p.y - pearlY;
+    if (Math.sqrt(dx*dx + dy*dy) < pearlR * 2) {
+      dragging = true;
+      dragStartX = p.x; dragStartY = p.y;
+      currentDragX = p.x; currentDragY = p.y;
+      e.preventDefault();
+    }
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    const p = getPos(e);
+    currentDragX = p.x; currentDragY = p.y;
+    drawScene();
+    e.preventDefault();
+  }
+  function onEnd(e) {
+    if (!dragging) return;
+    dragging = false;
+    const dx = pearlX - currentDragX;
+    const dy = pearlY - currentDragY;
+    const power = Math.min(Math.sqrt(dx*dx + dy*dy) * 0.15, 20);
+    if (power > 1) {
+      pearlVX = (dx / Math.sqrt(dx*dx + dy*dy)) * power;
+      pearlVY = (dy / Math.sqrt(dx*dx + dy*dy)) * power;
+      flying = true;
+      animatePearl();
+    } else {
+      drawScene();
+    }
+  }
+
+  function animatePearl() {
+    if (!flying) return;
+    pearlX += pearlVX;
+    pearlY += pearlVY;
+    pearlVY += 0.15; // gravity
+    pearlVX *= 0.99;
+    // Check target
+    const dx = pearlX - targetX, dy = pearlY - targetY;
+    if (Math.sqrt(dx*dx + dy*dy) < targetR) {
+      gameWon = true;
+      flying = false;
+      onSlingerWin();
+      drawScene();
+      return;
+    }
+    // Out of bounds
+    if (pearlY > H + 50 || pearlX < -50 || pearlX > W + 50) {
+      flying = false;
+      pearlX = W * 0.2; pearlY = H * 0.7;
+      drawScene();
+      return;
+    }
+    drawScene();
+    requestAnimationFrame(animatePearl);
+  }
+
+  function onSlingerWin() {
+    completedGames.add('slinger');
+    playSound('hit');
+    setTimeout(() => playSound('teleport'), 200);
+    document.getElementById('slingerMsg').textContent = '🎉 Portal opened! Amazing throw!';
+    document.getElementById('slingerMsg').style.color = '#22C55E';
+    checkAllGames();
+  }
+
+  canvas.addEventListener('mousedown', onStart);
+  canvas.addEventListener('mousemove', onMove);
+  canvas.addEventListener('mouseup', onEnd);
+  canvas.addEventListener('touchstart', onStart, {passive: false});
+  canvas.addEventListener('touchmove', onMove, {passive: false});
+  canvas.addEventListener('touchend', onEnd);
+
+  drawScene();
+})();
+
+// ===== GAME 2: ASSEMBLER — Build the Lost Portal =====
+(function() {
+  const canvas = document.getElementById('pathCanvas');
+  const ctx = canvas.getContext('2d');
+  const container = document.getElementById('pathGame');
+  let dpr = window.devicePixelRatio || 1;
+  let W, H;
+  let gameWon = false;
+  let placedCount = 0;
+  let animFrame = 0;
+
+  // Portal pieces — 8 pieces forming a portal frame + core
+  const portalPieces = [
+    {id:'frame-left',   emoji:'🪨', color:'#5B4B6B', label:'Left Frame',      placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'frame-right',  emoji:'🪨', color:'#6B5B7B', label:'Right Frame',     placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'frame-top',    emoji:'🪨', color:'#7B6B8B', label:'Top Frame',       placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'frame-bottom', emoji:'🪨', color:'#6B5B7B', label:'Bottom Frame',    placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'corner-tl',    emoji:'🧱', color:'#4B3B5B', label:'Top-Left Corner', placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'corner-br',    emoji:'🧱', color:'#5B4B6B', label:'Bottom-Right Corner', placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'eye',          emoji:'👁️', color:'#7C3AED', label:'Eye of Ender',    placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+    {id:'pearl',        emoji:'🟣', color:'#A78BFA', label:'Ender Pearl',     placed:false, snapX:0, snapY:0, homeX:0, homeY:0, w:0, h:0},
+  ];
+
+  let dragging = null; // {piece, offsetX, offsetY}
+  let currentDragX = 0, currentDragY = 0;
+  let particles = [];
+  let portalGlow = 0;
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layoutPieces();
+  }
+
+  function layoutPieces() {
+    // Portal target zone — centered upper area
+    const portalCX = W * 0.5;
+    const portalCY = H * 0.38;
+    const pw = Math.min(W * 0.55, 220);
+    const ph = pw * 0.85;
+    const pw2 = pw / 2, ph2 = ph / 2;
+    const frameT = Math.max(14, pw * 0.09);
+
+    // Snap positions — 8 unique slots forming a portal frame + core
+    // Portal outer rect: (portalCX-pw2, portalCY-ph2, pw, ph)
+    // Inner opening: (portalCX-pw2+frameT, portalCY-ph2+frameT, pw-2*frameT, ph-2*frameT)
+    const snaps = {
+      'frame-left':   {x: portalCX - pw2,              y: portalCY - ph2,               w: frameT,             h: ph},
+      'frame-right':  {x: portalCX + pw2 - frameT,      y: portalCY - ph2,               w: frameT,             h: ph},
+      'frame-top':    {x: portalCX - pw2 + frameT,      y: portalCY - ph2,               w: pw - frameT * 2,   h: frameT},
+      'frame-bottom': {x: portalCX - pw2 + frameT,      y: portalCY + ph2 - frameT,      w: pw - frameT * 2,   h: frameT},
+      'corner-tl':   {x: portalCX - pw2,              y: portalCY - ph2,               w: frameT,             h: frameT},
+      'corner-br':   {x: portalCX + pw2 - frameT,      y: portalCY + ph2 - frameT,      w: frameT,             h: frameT},
+      'eye':          {x: portalCX - pw * 0.10,        y: portalCY - ph * 0.18,          w: pw * 0.20,         h: pw * 0.20},
+      'pearl':        {x: portalCX - pw * 0.08,        y: portalCY + ph * 0.08,          w: pw * 0.16,         h: pw * 0.16},
+    };
+
+    // Set snap positions and piece dimensions
+    portalPieces.forEach(piece => {
+      const snap = snaps[piece.id];
+      piece.snapX = snap.x;
+      piece.snapY = snap.y;
+      piece.w = snap.w;
+      piece.h = snap.h;
+    });
+
+    // Home positions — shuffled along bottom tray (only for unplaced pieces)
+    const trayY = H * 0.72;
+    const trayH = H - trayY - 8;
+    const shuffled = [...portalPieces].filter(p => !p.placed).sort(() => Math.random() - 0.5);
+    const trayTotalW = W - 24;
+    const cols = shuffled.length <= 4 ? shuffled.length : 4;
+    const rows = Math.ceil(shuffled.length / cols);
+    const cellW = trayTotalW / cols;
+    const cellH = trayH / rows;
+
+    shuffled.forEach((piece, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      // Scale piece down to fit in tray cell
+      const scaleX = Math.min(1, (cellW - 4) / piece.w);
+      const scaleY = Math.min(1, (cellH - 4) / piece.h);
+      const scale = Math.min(scaleX, scaleY, 0.7); // cap at 70%
+      piece._trayW = piece.w * scale;
+      piece._trayH = piece.h * scale;
+      piece.homeX = 12 + col * cellW + (cellW - piece._trayW) / 2;
+      piece.homeY = trayY + row * cellH + (cellH - piece._trayH) / 2;
+    });
+
+    // Store portal geometry for drawing
+    portalPieces._portalRect = {x: portalCX - pw2, y: portalCY - ph2, w: pw, h: ph, frameT: frameT};
+  }
+
+  function drawScene() {
+    animFrame++;
+    ctx.clearRect(0, 0, W, H);
+
+    // Background
+    ctx.fillStyle = '#1a1625';
+    ctx.fillRect(0, 0, W, H);
+    // Stars
+    for (let i = 0; i < 30; i++) {
+      const twinkle = 0.2 + Math.sin(animFrame * 0.03 + i) * 0.15;
+      ctx.beginPath();
+      ctx.arc((i * 67 + 23) % W, (i * 43 + 11) % (H * 0.75), 0.7, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + twinkle + ')';
+      ctx.fill();
+    }
+
+    const pr = portalPieces._portalRect;
+
+    // Portal target zone — shadow/silhouette
+    ctx.save();
+    if (gameWon) {
+      // Active portal glow
+      portalGlow = Math.min(portalGlow + 0.02, 1);
+      const glowAlpha = 0.15 + Math.sin(animFrame * 0.05) * 0.1;
+      // Outer glow
+      const grd = ctx.createRadialGradient(pr.x + pr.w/2, pr.y + pr.h/2, pr.w*0.2, pr.x + pr.w/2, pr.y + pr.h/2, pr.w*0.7);
+      grd.addColorStop(0, 'rgba(124,58,237,' + glowAlpha + ')');
+      grd.addColorStop(1, 'rgba(124,58,237,0)');
+      ctx.fillStyle = grd;
+      ctx.fillRect(pr.x - pr.w*0.3, pr.y - pr.h*0.3, pr.w*1.6, pr.h*1.6);
+      // Portal inner
+      ctx.fillStyle = 'rgba(124,58,237,' + (0.3 * portalGlow) + ')';
+      ctx.fillRect(pr.x + pr.frameT, pr.y + pr.frameT, pr.w - pr.frameT*2, pr.h - pr.frameT*2);
+    } else {
+      // Ghost shadow
+      ctx.strokeStyle = 'rgba(124,58,237,0.25)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(pr.x, pr.y, pr.w, pr.h);
+      ctx.setLineDash([]);
+      // Inner area hint
+      ctx.fillStyle = 'rgba(124,58,237,0.05)';
+      ctx.fillRect(pr.x + pr.frameT, pr.y + pr.frameT, pr.w - pr.frameT*2, pr.h - pr.frameT*2);
+    }
+    ctx.restore();
+
+    // Label
+    ctx.fillStyle = gameWon ? '#22C55E' : 'rgba(167,139,250,0.6)';
+    ctx.font = '600 12px Fredoka';
+    ctx.textAlign = 'center';
+    ctx.fillText(gameWon ? '🌀 PORTAL ACTIVE! 🌀' : '— Place pieces here —', pr.x + pr.w/2, pr.y - 8);
+
+    // Draw placed pieces (below dragging)
+    portalPieces.forEach(p => {
+      if (!p.placed || (dragging && dragging.piece === p)) return;
+      drawPiece(p, p.snapX, p.snapY, 1);
+    });
+
+    // Draw unplaced pieces at home (not dragging)
+    portalPieces.forEach(p => {
+      if (p.placed || (dragging && dragging.piece === p)) return;
+      drawPiece(p, p.homeX, p.homeY, 0.9, p._trayW || p.w, p._trayH || p.h);
+    });
+
+    // Draw dragging piece
+    if (dragging) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(124,58,237,0.5)';
+      ctx.shadowBlur = 15;
+      drawPiece(dragging.piece, currentDragX - dragging.offsetX, currentDragY - dragging.offsetY, 1.05);
+      ctx.restore();
+    }
+
+    // Tray area
+    const trayY = H * 0.72;
+    ctx.fillStyle = 'rgba(124,58,237,0.06)';
+    roundRectPath(ctx, 8, trayY, W - 16, H - trayY - 8, 12);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(124,58,237,0.15)';
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, 8, trayY, W - 16, H - trayY - 8, 12);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(167,139,250,0.4)';
+    ctx.font = '500 10px Fredoka';
+    ctx.textAlign = 'left';
+    ctx.fillText('📦 Pieces', 16, trayY + 12);
+
+    // Progress
+    ctx.fillStyle = '#A78BFA';
+    ctx.font = '600 12px Fredoka';
+    ctx.textAlign = 'center';
+    ctx.fillText(placedCount + ' / ' + portalPieces.length + ' Placed', W/2, 14);
+
+    // Snap hint when dragging near target
+    if (dragging) {
+      const p = dragging.piece;
+      const dx = (currentDragX - dragging.offsetX + p.w/2) - (p.snapX + p.w/2);
+      const dy = (currentDragY - dragging.offsetY + p.h/2) - (p.snapY + p.h/2);
+      if (Math.sqrt(dx*dx + dy*dy) < 30) {
+        ctx.strokeStyle = 'rgba(34,197,94,0.6)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([4, 3]);
+        roundRectPath(ctx, p.snapX - 3, p.snapY - 3, p.w + 6, p.h + 6, 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Particles
+    particles.forEach(pt => {
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.05;
+      pt.life -= 0.025;
+      if (pt.life > 0) {
+        ctx.globalAlpha = pt.life;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+    particles = particles.filter(pt => pt.life > 0);
+
+    // Win message
+    if (gameWon) {
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, 0, W, H * 0.12);
+      ctx.fillStyle = '#22C55E';
+      ctx.font = '700 20px Fredoka';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ The Lost Portal is Built! ✨', W/2, H * 0.06);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    requestAnimationFrame(drawScene);
+  }
+
+  function drawPiece(piece, x, y, scale, drawW, drawH) {
+    drawW = drawW || piece.w;
+    drawH = drawH || piece.h;
+    ctx.save();
+    const cx = x + drawW / 2;
+    const cy = y + drawH / 2;
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    roundRectPath(ctx, x + 2, y + 2, drawW, drawH, 4);
+    ctx.fill();
+
+    // Piece body
+    ctx.fillStyle = piece.color;
+    roundRectPath(ctx, x, y, drawW, drawH, 4);
+    ctx.fill();
+
+    // Highlight edge
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    roundRectPath(ctx, x, y, drawW, Math.max(drawH * 0.3, 3), 4);
+    ctx.fill();
+
+    // Emoji
+    if (piece.emoji) {
+      const fontSize = Math.max(Math.min(drawW, drawH) * 0.55, 12);
+      ctx.font = fontSize + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(piece.emoji, cx, cy);
+    }
+
+    // Placed checkmark
+    if (piece.placed) {
+      ctx.strokeStyle = '#22C55E';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, drawW, drawH, 4);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function spawnParticles(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 5,
+        vy: (Math.random() - 0.5) * 5 - 2,
+        r: Math.random() * 3 + 1,
+        life: 0.6 + Math.random() * 0.4,
+        color: color
+      });
+    }
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+
+  function findPieceAt(x, y) {
+    // Check placed pieces first (on the portal area) — allow re-grabbing
+    for (let i = portalPieces.length - 1; i >= 0; i--) {
+      const p = portalPieces[i];
+      if (!p.placed) continue;
+      if (x >= p.snapX && x <= p.snapX + p.w && y >= p.snapY && y <= p.snapY + p.h) {
+        return p;
+      }
+    }
+    // Check unplaced pieces in the tray (using tray dimensions)
+    for (let i = portalPieces.length - 1; i >= 0; i--) {
+      const p = portalPieces[i];
+      if (p.placed) continue;
+      const tw = p._trayW || p.w, th = p._trayH || p.h;
+      if (x >= p.homeX && x <= p.homeX + tw && y >= p.homeY && y <= p.homeY + th) {
+        return p;
+      }
+    }
+    return null;
+  }
+
+  function onStart(e) {
+    if (gameWon) return;
+    const pos = getPos(e);
+    const piece = findPieceAt(pos.x, pos.y);
+    if (piece) {
+      if (piece.placed) {
+        // Picking up an already-placed piece — un-place it
+        piece.placed = false;
+        placedCount--;
+        playSound('bounce');
+        layoutPieces(); // Re-layout tray now that this piece is unplaced
+      }
+      dragging = {
+        piece: piece,
+        offsetX: pos.x - piece.homeX,
+        offsetY: pos.y - piece.homeY
+      };
+      currentDragX = pos.x;
+      currentDragY = pos.y;
+      e.preventDefault();
+    }
+  }
+
+  function onMove(e) {
+    if (!dragging) return;
+    const pos = getPos(e);
+    currentDragX = pos.x;
+    currentDragY = pos.y;
+    e.preventDefault();
+  }
+
+  function onEnd(e) {
+    if (!dragging) return;
+    const piece = dragging.piece;
+    const dropX = currentDragX - dragging.offsetX;
+    const dropY = currentDragY - dragging.offsetY;
+    const dx = (dropX + piece.w/2) - (piece.snapX + piece.w/2);
+    const dy = (dropY + piece.h/2) - (piece.snapY + piece.h/2);
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const snapThreshold = Math.max(35, piece.w * 0.6);
+
+    if (dist < snapThreshold) {
+      // Snap!
+      piece.placed = true;
+      // homeX/homeY stays as tray position — used when piece is unplaced
+      placedCount++;
+      playSound('hit');
+      spawnParticles(piece.snapX + piece.w/2, piece.snapY + piece.h/2, piece.color, 12);
+
+      if (placedCount >= portalPieces.length) {
+        gameWon = true;
+        onPortalBuilt();
+      }
+    }
+    // else: piece stays at home (already there since we draw from homeX/homeY)
+
+    dragging = null;
+    // Re-layout to shuffle remaining pieces
+    if (!gameWon) layoutPieces();
+  }
+
+  function onPortalBuilt() {
+    completedGames.add('assembler');
+    playSound('teleport');
+    setTimeout(() => playSound('celebrate'), 400);
+    spawnParticles(portalPieces._portalRect.x + portalPieces._portalRect.w/2,
+                   portalPieces._portalRect.y + portalPieces._portalRect.h/2, '#A78BFA', 30);
+    spawnParticles(portalPieces._portalRect.x + portalPieces._portalRect.w/2,
+                   portalPieces._portalRect.y + portalPieces._portalRect.h/2, '#7C3AED', 20);
+    document.getElementById('pathMsg').textContent = '🎉 The Lost Portal is complete! Pearly can go home!';
+    document.getElementById('pathMsg').style.color = '#22C55E';
+    checkAllGames();
+  }
+
+  canvas.addEventListener('mousedown', onStart);
+  canvas.addEventListener('mousemove', onMove);
+  canvas.addEventListener('mouseup', onEnd);
+  canvas.addEventListener('mouseleave', onEnd);
+  canvas.addEventListener('touchstart', onStart, {passive: false});
+  canvas.addEventListener('touchmove', onMove, {passive: false});
+  canvas.addEventListener('touchend', onEnd);
+
+  resize();
+  window.addEventListener('resize', resize);
+  drawScene();
+})();
+
+// ===== CHECK ALL GAMES =====
+function checkAllGames() {
+  if (completedGames.size >= 2) {
+    document.getElementById('gameProgress').textContent = '2 / 2 Games Complete ✅';
+    document.getElementById('gameProgress').style.color = '#22C55E';
+    const btn4 = document.getElementById('btn4');
+    btn4.disabled = false;
+    btn4.style.opacity = '1';
+  } else {
+    document.getElementById('gameProgress').textContent = completedGames.size + ' / 2 Games Complete';
+  }
+}
+</script>
+</body>
+</html>
